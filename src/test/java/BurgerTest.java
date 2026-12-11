@@ -51,16 +51,24 @@ public class BurgerTest {
 
     @Test
 
-    public void checkMoveIngredient() {
+    public void checkMoveIngredientNewIndex() {
         Burger burger = new Burger();
         burger.addIngredient(ingredient);
         burger.addIngredient(newIngredient);
-
         burger.moveIngredient(0, 1);
-
-        Assert.assertEquals(newIngredient, burger.ingredients.get(0));
         Assert.assertEquals(ingredient, burger.ingredients.get(1));
     }
+
+    @Test
+
+    public void checkIngredientRetainsIndexAfterBeingMoved() {
+        Burger burger = new Burger();
+        burger.addIngredient(ingredient);
+        burger.addIngredient(newIngredient);
+        burger.moveIngredient(0, 1);
+        Assert.assertEquals(newIngredient, burger.ingredients.get(0));
+    }
+
 
     @Test
 
